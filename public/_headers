@@ -1,0 +1,74 @@
+##############################################################################
+# TASK 1.4 — CACHE-CONTROL HEADERS (Netlify)
+#
+# Strategy:
+#  • Hashed assets (JS/CSS/images with content hashes in filenames) → 1 year.
+#    Safe because Vite changes the hash whenever the file changes, so the
+#    browser always fetches the new file and never serves stale code.
+#
+#  • index.html → no-cache (revalidate on every request).
+#    This is the "entry" file that references the hashed assets.
+#    If the browser caches it for too long, users might get old asset URLs.
+#
+#  • Fonts → 1 year (Google Fonts CDN already does this; only relevant if
+#    you self-host fonts in /public).
+#
+#  • API routes / dynamic data → no-store (never cache).
+#
+# Google PageSpeed / Lighthouse calls out assets without Cache-Control or with
+# short TTLs. These rules resolve the "Serve static assets with an efficient
+# cache policy" audit item.
+##############################################################################
+
+# ── HTML pages: revalidate every request ─────────────────────────────────
+/*.html
+  Cache-Control: no-cache, must-revalidate
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/
+  Cache-Control: no-cache, must-revalidate
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# ── Hashed JS/CSS chunks → immutable 1-year cache ────────────────────────
+# Vite outputs files like: assets/js/vendor-react-Xk9mQ2.js
+# The hash changes on every build when the file changes.
+/assets/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# ── Hashed image assets ────────────────────────────────────────────────────
+/assets/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# ── Public images (not hashed — use a shorter TTL) ────────────────────────
+/images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# ── OG image (referenced in meta tags — cache for 30 days) ───────────────
+/og-image.webp
+  Cache-Control: public, max-age=2592000
+
+# ── Fonts ─────────────────────────────────────────────────────────────────
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# ── Web manifest, favicon (long-lived but not immutable) ─────────────────
+/site.webmanifest
+  Cache-Control: public, max-age=86400
+/favicon*
+  Cache-Control: public, max-age=604800
+/apple-touch-icon*
+  Cache-Control: public, max-age=604800
+
+# ── Security headers applied to ALL routes ────────────────────────────────
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

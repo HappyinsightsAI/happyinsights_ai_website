@@ -1,0 +1,91 @@
+.chat-bubble-wrapper {
+  position: fixed;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+/* WCAG 2.5.5 — minimum 44×44 px touch target */
+.chat-bubble__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: 0 4px 14px 0 rgba(13, 148, 136, 0.45);
+  transition: background-color var(--transition-base), transform var(--transition-base);
+}
+
+.chat-bubble__btn:hover {
+  background-color: var(--color-primary-hover);
+  transform: scale(1.06);
+}
+
+.chat-bubble__btn:focus-visible {
+  outline: 3px solid var(--color-primary-dark);
+  outline-offset: 3px;
+}
+
+/* Mini panel */
+.chat-bubble__panel {
+  width: 280px;
+  background: var(--color-white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  animation: slide-up 200ms ease;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.chat-bubble__panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chat-bubble__panel-title {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-gray-900);
+}
+
+.chat-bubble__panel-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-600);
+  transition: background-color var(--transition-fast);
+}
+
+.chat-bubble__panel-close:hover {
+  background-color: var(--color-gray-100);
+}
+
+.chat-bubble__panel-body {
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-600);
+}
+
+.chat-bubble__panel-btn {
+  width: 100%;
+  padding-block: var(--space-2);
+  font-size: var(--font-size-sm);
+}

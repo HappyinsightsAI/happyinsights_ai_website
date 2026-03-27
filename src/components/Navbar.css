@@ -1,0 +1,194 @@
+/* ── Navbar shell ─────────────────────────────────────────────────────────── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--navbar-height);
+  /* Starts transparent over the hero */
+  background-color: transparent;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+
+/* TASK 4.1 — Solid + blurred background kicks in after scroll */
+.navbar--scrolled {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 1px 0 0 var(--color-border);
+}
+
+.navbar__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+/* ── Logo ─────────────────────────────────────────────────────────────────── */
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.navbar__logo-text {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-gray-900);
+}
+.navbar--scrolled .navbar__logo-text { color: var(--color-gray-900); }
+
+.navbar__logo-text span {
+  color: var(--color-primary-dark);
+}
+
+/* ── Desktop nav links ────────────────────────────────────────────────────── */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-left: auto; /* push to center/right */
+}
+
+.navbar__link {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-gray-700);
+  text-decoration: none;
+  padding-block: var(--space-2);
+  transition: color var(--transition-fast);
+}
+
+.navbar__link:hover,
+.navbar__link:focus-visible {
+  color: var(--color-primary-dark);
+}
+
+/* ── Desktop CTA area ─────────────────────────────────────────────────────── */
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-left: auto;
+}
+
+.navbar__cta {
+  padding: 0.5rem var(--space-4);
+  font-size: var(--font-size-sm);
+}
+
+/* ── Hamburger button ─────────────────────────────────────────────────────── */
+.navbar__hamburger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;  /* minimum 44×44px touch target — WCAG 2.5.5 */
+  height: 44px;
+  margin-left: auto;
+  border-radius: var(--radius-sm);
+  background: none;
+  border: none;
+  cursor: pointer;
+  /* Ensure icon is visible on transparent navbar */
+  color: var(--color-gray-900);
+}
+
+.navbar__hamburger:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Three-line → X animation */
+.hamburger-icon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 20px;
+  height: 14px;
+}
+
+.hamburger-icon span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 2px;
+  transition: transform 200ms ease, opacity 200ms ease;
+  transform-origin: center;
+}
+
+/* Open state: top → \, middle fades, bottom → / */
+.hamburger-icon--open span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+.hamburger-icon--open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger-icon--open span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* ── Mobile navigation drawer ─────────────────────────────────────────────── */
+.mobile-nav__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background-color: rgba(0, 0, 0, 0.4);
+  animation: fade-in 200ms ease;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  width: min(320px, 80vw);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-20) var(--space-6) var(--space-8);
+  transform: translateX(100%);
+  transition: transform 250ms ease;
+  overflow-y: auto;
+}
+
+.mobile-nav--open {
+  transform: translateX(0);
+}
+
+.mobile-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.mobile-nav__link {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+  color: var(--color-gray-700);
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.mobile-nav__link:hover,
+.mobile-nav__link:focus-visible {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-darker);
+}
+
+.mobile-nav__cta {
+  width: 100%;
+  margin-top: var(--space-4);
+}

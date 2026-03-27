@@ -1,0 +1,14 @@
+##############################################################################
+# Netlify build + redirect config
+# The _headers file in /public handles HTTP headers (see public/_headers).
+##############################################################################
+
+[build]
+  command   = "npm run build"
+  publish   = "dist"
+
+# SPA fallback: all routes not matching a real file → serve index.html
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
